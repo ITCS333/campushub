@@ -1,0 +1,10 @@
+{
+  "name": "campushub",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "npx http-server . -a 127.0.0.1 -p 8080 -c-1",
+    "test": "node --test"
+  }
+}
