@@ -1,0 +1,14 @@
+const header = document.createElement("header");
+const heading = document.createElement("h1");
+heading.textContent = "Campus events";
+header.append(heading);
+document.body.append(header);
+const button = document.createElement("button");
+button.type = "button";
+button.textContent = "Show arts only";
+const list = document.createElement("ul");
+document.body.append(button, list);
+heading.style.color = "navy";
+button.style.backgroundColor = "navy";
+button.style.color = "white";
+button.style.padding = "0.6em 1em";
