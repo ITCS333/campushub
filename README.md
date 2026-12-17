@@ -46,6 +46,9 @@ npx http-server . -a 127.0.0.1 -p 8080 -c-1
 Open <http://127.0.0.1:8080/index.html>. Press Ctrl+C in the terminal to stop the server.
 Do not double-click `index.html`: a `file:` address does not use the server.
 
+From `week-02/04-test` onwards, `npm start` runs the same server command and `npm test`
+runs the unit tests.
+
 ## Compare your work with a stage
 
 These commands do not change your files.

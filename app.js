@@ -16,17 +16,16 @@ const isArts = makeFilter("arts");
 const list = document.querySelector("ul");
 const button = document.querySelector("button");
 
+function makeRow(event) {
+  const row = document.createElement("li");
+  row.textContent = event.title;
+  return row;
+}
+
 function showEvents(artsOnly) {
-  list.replaceChildren();
-  for (const event of events) {
-    if (artsOnly && !isArts(event)) continue;
-    const row = document.createElement("li");
-    row.textContent = event.title;
-    list.append(row);
-  }
+  const shown = artsOnly ? events.filter(isArts) : events;
+  list.replaceChildren(...shown.map(makeRow));
 }
 
 showEvents(false);
-button.addEventListener("click", function () {
-  showEvents(true);
-});
+button.addEventListener("click", () => showEvents(true));
