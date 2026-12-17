@@ -1,7 +1,7 @@
-import { makeFilter } from "./events.js";
+import { makeSearch } from "./events.js";
 import { loadEvents } from "./source.js";
 
-const isArts = makeFilter("arts");
+const form = document.querySelector("form");
 const list = document.querySelector("ul");
 let events = [];
 
@@ -11,16 +11,22 @@ function makeRow(event) {
   return row;
 }
 
-function showEvents(artsOnly) {
-  const shown = artsOnly ? events.filter(isArts) : events;
+function showEvents(shown) {
   list.replaceChildren(...shown.map(makeRow));
 }
+
+form.addEventListener("submit", (submitEvent) => {
+  submitEvent.preventDefault();
+  const data = new FormData(form);
+  const matches = makeSearch(data.get("q"), data.get("category"));
+  showEvents(events.filter(matches));
+});
 
 async function start() {
   try {
     events = await loadEvents();
     console.log("loaded", events.length, "events");
-    showEvents(false);
+    showEvents(events);
   } catch (error) {
     console.log("caught:", error.message);
   }

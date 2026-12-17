@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { makeFilter, makeMinSeats, titles } from "../events.js";
+import { makeFilter, makeMinSeats, makeSearch, titles } from "../events.js";
 
 const sample = [
   { id: 1, title: "Robotics Night", category: "tech", seats: 3 },
@@ -29,4 +29,17 @@ test("makeMinSeats counts an event with exactly min seats", () => {
 
 test("titles keeps the order of the events", () => {
   assert.deepEqual(titles(sample), ["Robotics Night", "Photography Walk", "Poetry Evening"]);
+});
+
+test("makeSearch with empty text and no category keeps every event", () => {
+  assert.equal(sample.filter(makeSearch("", "")).length, 3);
+});
+
+test("makeSearch ignores case and spaces around the text", () => {
+  const result = sample.filter(makeSearch("  NIGHT ", ""));
+  assert.deepEqual(titles(result), ["Robotics Night"]);
+});
+
+test("makeSearch needs both the text and the category to match", () => {
+  assert.deepEqual(sample.filter(makeSearch("night", "arts")), []);
 });
