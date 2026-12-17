@@ -14,6 +14,18 @@ compare your work with it.
 | `week-01/04-css` | The colours moved to `style.css` |
 | `week-01/05-filter` | `app.js` lists the events and the button shows arts events only |
 
+## Week 2 stages
+
+| Branch | What it contains |
+|---|---|
+| `week-02/01-start` | The Week 1 filter with five events. Each event has an `id` and a number of free `seats` |
+| `week-02/02-collections` | The loop is replaced by `filter` and `map` |
+| `week-02/03-module` | `events.js` exports `makeFilter`; `app.js` imports it as a module |
+| `week-02/04-test` | `package.json` with `npm start` and `npm test`, and the first unit tests in `test/` |
+| `week-02/05-async` | `lab/` timing experiments; `source.js` loads the events after a short delay |
+| `week-02/06-form-native` | A labelled search form that the browser submits by itself |
+| `week-02/07-search` | A `submit` handler reads the form with `FormData` and filters the list |
+
 `main` always points to the latest stage.
 
 ## Get the code
