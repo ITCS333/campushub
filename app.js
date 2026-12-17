@@ -1,3 +1,5 @@
+import { makeFilter } from "./events.js";
+
 const events = [
   { id: 1, title: "Robotics Night", category: "tech", seats: 3 },
   { id: 2, title: "Photography Walk", category: "arts", seats: 0 },
@@ -5,12 +7,6 @@ const events = [
   { id: 4, title: "Poetry Evening", category: "arts", seats: 5 },
   { id: 5, title: "Web Security Talk", category: "tech", seats: 0 }
 ];
-
-function makeFilter(category) {
-  return function (event) {
-    return event.category === category;
-  };
-}
 
 const isArts = makeFilter("arts");
 const list = document.querySelector("ul");
