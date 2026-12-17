@@ -10,7 +10,20 @@
     <header>
       <h1>Campus events</h1>
     </header>
-    <button type="button">Show arts only</button>
-    <ul></ul>
+    <main>
+      <form role="search" action="index.html" method="get">
+        <label for="search-text">Title contains</label>
+        <input id="search-text" name="q" type="search">
+        <label for="search-category">Category</label>
+        <select id="search-category" name="category">
+          <option value="">All categories</option>
+          <option value="arts">Arts</option>
+          <option value="sport">Sport</option>
+          <option value="tech">Tech</option>
+        </select>
+        <button type="submit">Search</button>
+      </form>
+      <ul></ul>
+    </main>
   </body>
 </html>

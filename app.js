@@ -3,7 +3,6 @@ import { loadEvents } from "./source.js";
 
 const isArts = makeFilter("arts");
 const list = document.querySelector("ul");
-const button = document.querySelector("button");
 let events = [];
 
 function makeRow(event) {
@@ -29,4 +28,3 @@ async function start() {
 
 start();
 console.log("start() returned");
-button.addEventListener("click", () => showEvents(true));
