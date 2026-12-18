@@ -16,3 +16,30 @@ export function makeSearch(text, category) {
     event.title.toLowerCase().includes(wanted) &&
     (category === "" || event.category === category);
 }
+
+export function searchEvents(events, query) {
+  return events.filter(makeSearch(query.text, query.category));
+}
+
+export function seatsText(seats) {
+  if (seats === 0) {
+    return "Full";
+  }
+  if (seats === 1) {
+    return "1 seat left";
+  }
+  return `${seats} seats left`;
+}
+
+export function statusText(status, count) {
+  if (status === "loading") {
+    return "Loading events...";
+  }
+  if (status === "failed") {
+    return "Could not load the events. Reload the page to try again.";
+  }
+  if (count === 0) {
+    return "No events match your search.";
+  }
+  return count === 1 ? "1 event" : `${count} events`;
+}
