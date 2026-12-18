@@ -36,6 +36,16 @@ compare your work with it.
 | `week-03/04-layout` | Box model and Flexbox styles, visible focus, selected and full states, and a Register button |
 | `week-03/05-responsive` | A Grid of cards, a phone layout, a free-seats field with validation, and a status message for screen readers. Keep it for Week 9 |
 
+## Week 4 stages
+
+| Branch | What it contains |
+|---|---|
+| `week-04/01-start` | The Week 3 page and a supplied API in `api/` (`npm run api`). Its contract is in `api/README.md` |
+| `week-04/02-contract` | `api.js` builds the `GET /events` address for a search with `URLSearchParams` |
+| `week-04/03-fetch` | The page loads its events from the API with `fetch`, and tells HTTP errors from network failures. `source.js` is gone |
+| `week-04/04-latest` | A slow, older answer can no longer replace the answer to a newer search |
+| `week-04/05-cors` | The API also lets `http://localhost:8080` read its answers |
+
 `main` always points to the latest stage.
 
 ## Get the code
@@ -58,6 +68,9 @@ Do not double-click `index.html`: a `file:` address does not use the server.
 
 From `week-02/04-test` onwards, `npm start` runs the same server command and `npm test`
 runs the unit tests.
+
+From `week-04/01-start` onwards, run `npm run api` in a second terminal. It starts the
+CampusHub API on <http://127.0.0.1:3000/events>.
 
 ## Compare your work with a stage
 
