@@ -75,15 +75,25 @@ viewChoice.addEventListener("change", (changeEvent) => {
   render();
 });
 
+let lastSearch = 0;
+
 async function search() {
+  lastSearch = lastSearch + 1;
+  const thisSearch = lastSearch;
   state.status = "loading";
   render();
   try {
     const page = await fetchEvents(state.query);
+    if (thisSearch !== lastSearch) {
+      return;
+    }
     state.events = page.items;
     state.total = page.total;
     state.status = "ready";
   } catch (error) {
+    if (thisSearch !== lastSearch) {
+      return;
+    }
     console.log("caught:", error.message);
     state.events = [];
     state.total = 0;
