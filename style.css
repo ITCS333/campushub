@@ -150,3 +150,7 @@ button:disabled {
 input:user-invalid {
   border: 3px solid darkred;
 }
+
+ul[aria-busy="true"] {
+  opacity: 0.5;
+}

@@ -74,9 +74,9 @@ test("seatsText gives the number of seats", () => {
   assert.equal(seatsText(12), "12 seats left");
 });
 
-test("statusText reports loading and failure before counting", () => {
+test("statusText reports loading, even while old events are shown", () => {
   assert.equal(statusText("loading", 0), "Loading events...");
-  assert.equal(statusText("failed", 0), "Could not load the events. Reload the page to try again.");
+  assert.equal(statusText("loading", 12), "Loading events...");
 });
 
 test("statusText says so when nothing matches", () => {

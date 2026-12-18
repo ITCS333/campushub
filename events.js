@@ -37,9 +37,6 @@ export function statusText(status, count) {
   if (status === "loading") {
     return "Loading events...";
   }
-  if (status === "failed") {
-    return "Could not load the events. Reload the page to try again.";
-  }
   if (count === 0) {
     return "No events match your search.";
   }

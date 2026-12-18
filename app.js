@@ -1,5 +1,5 @@
-import { searchEvents, seatsText, statusText } from "./events.js";
-import { loadEvents } from "./source.js";
+import { fetchEvents } from "./api.js";
+import { seatsText, statusText } from "./events.js";
 
 const VIEW_KEY = "campushub.view";
 
@@ -16,7 +16,9 @@ function loadView() {
 
 const state = {
   events: [],
+  total: 0,
   status: "loading",
+  error: "",
   query: { text: "", category: "", seats: 0 },
   view: loadView()
 };
@@ -47,9 +49,13 @@ function render() {
     input.checked = input.value === state.view;
   }
   list.className = state.view;
-  const shown = searchEvents(state.events, state.query);
-  message.textContent = statusText(state.status, shown.length);
-  list.replaceChildren(...shown.map(makeCard));
+  list.setAttribute("aria-busy", state.status === "loading");
+  if (state.status === "failed") {
+    message.textContent = state.error;
+  } else {
+    message.textContent = statusText(state.status, state.total);
+  }
+  list.replaceChildren(...state.events.map(makeCard));
 }
 
 form.addEventListener("submit", (submitEvent) => {
@@ -60,7 +66,7 @@ form.addEventListener("submit", (submitEvent) => {
     category: data.get("category"),
     seats: Number(data.get("seats"))
   };
-  render();
+  search();
 });
 
 viewChoice.addEventListener("change", (changeEvent) => {
@@ -69,16 +75,22 @@ viewChoice.addEventListener("change", (changeEvent) => {
   render();
 });
 
-async function start() {
+async function search() {
+  state.status = "loading";
   render();
   try {
-    state.events = await loadEvents();
+    const page = await fetchEvents(state.query);
+    state.events = page.items;
+    state.total = page.total;
     state.status = "ready";
   } catch (error) {
     console.log("caught:", error.message);
+    state.events = [];
+    state.total = 0;
+    state.error = error.message;
     state.status = "failed";
   }
   render();
 }
 
-start();
+search();
