@@ -1,14 +1,24 @@
 import { searchEvents, seatsText, statusText } from "./events.js";
 import { loadEvents } from "./source.js";
 
+const VIEW_KEY = "campushub.view";
+
 const form = document.querySelector("form");
+const viewChoice = document.querySelector("fieldset");
+const viewInputs = document.querySelectorAll('input[name="view"]');
 const message = document.querySelector("#message");
 const list = document.querySelector("ul");
+
+function loadView() {
+  const saved = localStorage.getItem(VIEW_KEY);
+  return saved === "compact" ? "compact" : "detailed";
+}
 
 const state = {
   events: [],
   status: "loading",
-  query: { text: "", category: "" }
+  query: { text: "", category: "" },
+  view: loadView()
 };
 
 function makeCard(event) {
@@ -19,11 +29,18 @@ function makeCard(event) {
   details.textContent = `${event.date}, ${event.room}`;
   const seats = document.createElement("p");
   seats.textContent = seatsText(event.seats);
-  card.append(title, details, seats);
+  card.append(title);
+  if (state.view === "detailed") {
+    card.append(details);
+  }
+  card.append(seats);
   return card;
 }
 
 function render() {
+  for (const input of viewInputs) {
+    input.checked = input.value === state.view;
+  }
   const shown = searchEvents(state.events, state.query);
   message.textContent = statusText(state.status, shown.length);
   list.replaceChildren(...shown.map(makeCard));
@@ -33,6 +50,12 @@ form.addEventListener("submit", (submitEvent) => {
   submitEvent.preventDefault();
   const data = new FormData(form);
   state.query = { text: data.get("q"), category: data.get("category") };
+  render();
+});
+
+viewChoice.addEventListener("change", (changeEvent) => {
+  state.view = changeEvent.target.value;
+  localStorage.setItem(VIEW_KEY, state.view);
   render();
 });
 
