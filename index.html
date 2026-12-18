@@ -12,15 +12,19 @@
     </header>
     <main>
       <form role="search" action="index.html" method="get">
-        <label for="search-text">Title contains</label>
-        <input id="search-text" name="q" type="search">
-        <label for="search-category">Category</label>
-        <select id="search-category" name="category">
-          <option value="">All categories</option>
-          <option value="arts">Arts</option>
-          <option value="sport">Sport</option>
-          <option value="tech">Tech</option>
-        </select>
+        <div class="field">
+          <label for="search-text">Title contains</label>
+          <input id="search-text" name="q" type="search">
+        </div>
+        <div class="field">
+          <label for="search-category">Category</label>
+          <select id="search-category" name="category">
+            <option value="">All categories</option>
+            <option value="arts">Arts</option>
+            <option value="sport">Sport</option>
+            <option value="tech">Tech</option>
+          </select>
+        </div>
         <button type="submit">Search</button>
       </form>
       <fieldset>

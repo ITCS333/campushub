@@ -23,6 +23,7 @@ const state = {
 
 function makeCard(event) {
   const card = document.createElement("li");
+  card.className = event.seats === 0 ? "card full" : "card";
   const title = document.createElement("h2");
   title.textContent = event.title;
   const details = document.createElement("p");
@@ -33,7 +34,11 @@ function makeCard(event) {
   if (state.view === "detailed") {
     card.append(details);
   }
-  card.append(seats);
+  const register = document.createElement("button");
+  register.type = "button";
+  register.textContent = "Register";
+  register.disabled = event.seats === 0;
+  card.append(seats, register);
   return card;
 }
 
@@ -41,6 +46,7 @@ function render() {
   for (const input of viewInputs) {
     input.checked = input.value === state.view;
   }
+  list.className = state.view;
   const shown = searchEvents(state.events, state.query);
   message.textContent = statusText(state.status, shown.length);
   list.replaceChildren(...shown.map(makeCard));

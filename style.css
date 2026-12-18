@@ -1,9 +1,134 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.4;
+}
+
+header,
+main {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
 h1 {
   color: navy;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  margin: 0 0 1rem;
+  padding: 1rem;
+  border: 1px solid #999;
+  border-radius: 6px;
+}
+
+.card h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+}
+
+.card p {
+  margin: 0 0 0.5rem;
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.field {
+  display: flex;
+  flex: 1 1 12rem;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+input,
+select,
+button {
+  padding: 0.5em 0.75em;
+  border: 1px solid #555;
+  border-radius: 4px;
+  font: inherit;
 }
 
 button {
   background-color: navy;
   color: white;
-  padding: 0.6em 1em;
+}
+
+fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0;
+  padding: 0;
+  border: none;
+}
+
+legend {
+  margin-bottom: 0.25rem;
+  padding: 0;
+  font-weight: bold;
+}
+
+fieldset label {
+  padding: 0.3em 0.9em;
+  border: 2px solid #999;
+  border-radius: 2em;
+  cursor: pointer;
+}
+
+.compact .card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.5rem;
+  padding: 0.5rem 1rem;
+}
+
+.compact .card h2,
+.compact .card p {
+  margin: 0;
+}
+
+.compact .card h2 {
+  flex-grow: 1;
+  font-size: 1rem;
+}
+
+:focus-visible {
+  outline: 3px solid darkorange;
+  outline-offset: 2px;
+}
+
+fieldset label:has(:checked) {
+  border-color: navy;
+  background-color: #e6ecf7;
+  font-weight: bold;
+}
+
+button:disabled {
+  border-style: dashed;
+  background-color: #e0e0e0;
+  color: #444;
+  cursor: not-allowed;
+}
+
+.full {
+  border-style: dashed;
+  background-color: #f2f2f2;
 }
