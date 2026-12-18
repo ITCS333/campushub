@@ -26,6 +26,16 @@ compare your work with it.
 | `week-02/06-form-native` | A labelled search form that the browser submits by itself |
 | `week-02/07-search` | A `submit` handler reads the form with `FormData` and filters the list |
 
+## Week 3 stages
+
+| Branch | What it contains |
+|---|---|
+| `week-03/01-start` | The Week 2 search. Each event also has a `date` and a `room`, and Poetry Evening has one seat left |
+| `week-03/02-state` | One `state` object and one `render` function draw event cards and a status message |
+| `week-03/03-storage` | A "Details / Titles only" choice that is saved in `localStorage` |
+| `week-03/04-layout` | Box model and Flexbox styles, visible focus, selected and full states, and a Register button |
+| `week-03/05-responsive` | A Grid of cards, a phone layout, a free-seats field with validation, and a status message for screen readers. Keep it for Week 9 |
+
 `main` always points to the latest stage.
 
 ## Get the code
