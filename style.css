@@ -20,12 +20,17 @@ h1 {
 }
 
 ul {
+  display: grid;
+  gap: 1rem;
   padding: 0;
   list-style: none;
 }
 
+.detailed {
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+}
+
 .card {
-  margin: 0 0 1rem;
   padding: 1rem;
   border: 1px solid #999;
   border-radius: 6px;
@@ -91,12 +96,15 @@ fieldset label {
   cursor: pointer;
 }
 
+.compact {
+  gap: 0.5rem;
+}
+
 .compact .card {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem 1rem;
-  margin-bottom: 0.5rem;
   padding: 0.5rem 1rem;
 }
 
@@ -131,4 +139,14 @@ button:disabled {
 .full {
   border-style: dashed;
   background-color: #f2f2f2;
+}
+
+@media (max-width: 30rem) {
+  .card button {
+    width: 100%;
+  }
+}
+
+input:user-invalid {
+  border: 3px solid darkred;
 }

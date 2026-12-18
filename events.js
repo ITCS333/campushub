@@ -18,7 +18,9 @@ export function makeSearch(text, category) {
 }
 
 export function searchEvents(events, query) {
-  return events.filter(makeSearch(query.text, query.category));
+  const matches = makeSearch(query.text, query.category);
+  const enough = makeMinSeats(query.seats);
+  return events.filter((event) => matches(event) && enough(event));
 }
 
 export function seatsText(seats) {

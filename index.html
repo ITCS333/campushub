@@ -2,6 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Campus events</title>
     <link rel="stylesheet" href="style.css">
     <script type="module" src="app.js"></script>
@@ -25,6 +26,10 @@
             <option value="tech">Tech</option>
           </select>
         </div>
+        <div class="field">
+          <label for="search-seats">Free seats, at least</label>
+          <input id="search-seats" name="seats" type="number" min="0" step="1" value="0">
+        </div>
         <button type="submit">Search</button>
       </form>
       <fieldset>
@@ -32,7 +37,7 @@
         <label><input type="radio" name="view" value="detailed"> Details</label>
         <label><input type="radio" name="view" value="compact"> Titles only</label>
       </fieldset>
-      <p id="message"></p>
+      <p id="message" role="status"></p>
       <ul></ul>
     </main>
   </body>

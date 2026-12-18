@@ -53,8 +53,13 @@ test("makeSearch needs both the text and the category to match", () => {
 });
 
 test("searchEvents uses the text and the category of the query", () => {
-  const result = searchEvents(sample, { text: "o", category: "arts" });
+  const result = searchEvents(sample, { text: "o", category: "arts", seats: 0 });
   assert.deepEqual(titles(result), ["Photography Walk", "Poetry Evening"]);
+});
+
+test("searchEvents keeps events with at least the wanted seats", () => {
+  const result = searchEvents(sample, { text: "", category: "", seats: 3 });
+  assert.deepEqual(titles(result), ["Robotics Night", "Poetry Evening"]);
 });
 
 test("seatsText says Full when there are no seats", () => {

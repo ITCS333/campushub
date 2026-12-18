@@ -17,7 +17,7 @@ function loadView() {
 const state = {
   events: [],
   status: "loading",
-  query: { text: "", category: "" },
+  query: { text: "", category: "", seats: 0 },
   view: loadView()
 };
 
@@ -55,7 +55,11 @@ function render() {
 form.addEventListener("submit", (submitEvent) => {
   submitEvent.preventDefault();
   const data = new FormData(form);
-  state.query = { text: data.get("q"), category: data.get("category") };
+  state.query = {
+    text: data.get("q"),
+    category: data.get("category"),
+    seats: Number(data.get("seats"))
+  };
   render();
 });
 
