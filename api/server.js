@@ -4,7 +4,7 @@ import http from "node:http";
 import { searchEvents } from "../events.js";
 
 const PORT = 3000;
-const ALLOWED_ORIGINS = ["http://127.0.0.1:8080"];
+const ALLOWED_ORIGINS = ["http://127.0.0.1:8080", "http://localhost:8080"];
 const CATEGORIES = ["arts", "sport", "tech"];
 
 // The server waits on purpose: 0.1 s, plus 0.2 s for each event that matches.
